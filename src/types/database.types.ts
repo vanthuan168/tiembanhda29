@@ -184,3 +184,13 @@ export interface Order {
   payments?: Payment[];
   order_status_history?: OrderStatusHistory[];
 }
+
+export interface Expense {
+  id: string;
+  owner_id: string;
+  category: string;
+  amount: number;
+  expense_date: string;
+  description: string | null;
+  created_at: string;
+}

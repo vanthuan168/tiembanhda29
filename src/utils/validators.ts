@@ -62,7 +62,7 @@ export const orderItemInputSchema = z.object({
   product_id: z.string().uuid('Chọn sản phẩm'),
   quantity: z.coerce.number().int('Số nguyên').min(1, 'Tối thiểu 1'),
   unit_price: z.coerce.number().min(0, 'Không âm'),
-  discount_amount: z.coerce.number().min(0, 'Không âm').default(0),
+  discount_amount: z.coerce.number().min(0, 'Không âm'),
 });
 
 export const createOrderSchema = z.object({
@@ -87,3 +87,12 @@ export const paymentSchema = z.object({
 });
 
 export type PaymentFormValues = z.infer<typeof paymentSchema>;
+
+export const expenseSchema = z.object({
+  category: z.string().trim().min(1, 'Vui lòng chọn hoặc nhập danh mục').max(80),
+  amount: z.coerce.number().positive('Số tiền phải lớn hơn 0'),
+  expense_date: z.string().min(1, 'Vui lòng chọn ngày chi'),
+  description: z.string().trim().max(300).optional().or(z.literal('')),
+});
+
+export type ExpenseFormValues = z.infer<typeof expenseSchema>;
